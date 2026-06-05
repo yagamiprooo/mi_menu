@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Geeks Wings N' Bar</title>
+    <link rel="stylesheet" href="css/style.css">
+    </head>
+<body>
+
+    <div class="security-banner">
+        <span>✅ SITIO OFICIAL: The Geeks Wings N' Bar</span>
+    </div>
+
+    <header>
+        <h1 class="logo">The Geeks Wings N' Bar</h1>
+        <nav>
+            <ul>
+                <li><a href="#hamburguesas">Hamburguesas</a></li>
+                <li><a href="#patty-melts">Patty Melts</a></li>
+                <li><a href="#boneless">Boneless</a></li>
+                <li><a href="#bebidas">Bebidas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hamburguesas">
+            <h2>✦ Hamburguesas ✦</h2>
+            <div class="menu-grid">
+                <div class="card"><div class="img-placeholder">IMG</div><h3>Juggernout - $90</h3><p>Carne, jamón, queso, lechuga, tomate, cebolla y aderezo.</p></div>
+                </div>
+        </section>
+        </main>
+
+    <div id="background-container"></div>
+    <button id="music-toggle" class="volume-btn">🔊</button>
+    <audio id="bg-music" loop><source src="audio/musica.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        // BLOQUE SEGURIDAD: Validación de Dominio
+        // Sustituye "tudominio.com" por tu dominio real cuando lo compres
+        if (window.location.hostname !== "TheGeeksWingsNBar.com" && window.location.hostname !== "localhost" && window.location.hostname !== "") {
+            window.location.href = "https://TheGeeksWingsNBar.com";
+        }
+
+        // --- TU SCRIPT DE FONDO ---
+        const images = ['img/pixel1.png', 'img/pixel2.png', 'img/pixel3.jpg', 'img/pixel4.jpg', 'img/pixel5.webp', 'img/pixel6.png' ];
+        const container = document.getElementById('background-container');
+        for (let i = 0; i < 60; i++) {
+            const img = document.createElement('img');
+            img.src = images[Math.floor(Math.random() * images.length)];
+            img.className = 'floating-pixel';
+            img.style.left = Math.random() * 100 + 'vw';
+            img.style.top = Math.random() * 100 + 'vh';
+            img.style.opacity = Math.random() * 0.3 + 0.1;
+            container.appendChild(img);
+        }
+
+        // --- TU SCRIPT DE MÚSICA ---
+        const music = document.getElementById('bg-music');
+        const toggle = document.getElementById('music-toggle');
+        music.volume = 0.2;
+        toggle.addEventListener('click', () => {
+            if (music.paused) { music.play(); toggle.innerText = '🔊'; }
+            else { music.pause(); toggle.innerText = '🔇'; }
+        });
+    </script>
+</body>
+</html>
